@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Furniture & Electronics - Online Store</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Devanagari -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Custom scrollbar for horizontal categories */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Smooth transitions */
+        .modal-enter {
+            animation: fadeIn 0.2s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-24 md:pb-8">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-slate-900 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
+        <i class="fa-solid fa-truck-fast text-amber-400 mr-1.5"></i>
+        बेस्ट होलसेल और रिटेल रेट्स! सीधे व्हाट्सएप पर ऑर्डर करें और घर बैठे पाएं।
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Logo & Name -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-blue-700 to-indigo-800 rounded-xl flex items-center justify-center text-white font-bold text-lg sm:text-xl shadow-md">
+                        MF
+                    </div>
+                    <div>
+                        <h1 class="font-extrabold text-base sm:text-xl text-slate-900 leading-tight">
+                            Master Furniture <span class="text-blue-700">&amp; Electronics</span>
+                        </h1>
+                        <p class="text-[11px] sm:text-xs text-slate-500 font-medium flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-green-500 inline-block"></span>
+                            क्वालिटी फर्नीचर एवं होम अप्लायंसेज
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Header Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Current Location Shop Button -->
+                    <button onclick="openShopLocation()" class="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold shadow-sm transition active:scale-95">
+                        <i class="fa-solid fa-location-dot text-amber-300"></i>
+                        <span>Current Location Shop</span>
+                    </button>
+                    <!-- Quick WhatsApp Button -->
+                    <button onclick="openDirectWhatsApp()" class="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold shadow-sm transition active:scale-95">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span class="hidden sm:inline">संपर्क करें</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+
+        <!-- Hero Store Card (Inspired by Qliqo Storefront) -->
+        <section class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-lg mb-6 relative overflow-hidden">
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="max-w-2xl">
+                    <span class="inline-block bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+                        <i class="fa-solid fa-store mr-1"></i> डिजिटल कैटलॉग एवं ऑर्डरिंग सिस्टम
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2 tracking-tight">
+                        मास्टर फर्नीचर एंड इलेक्ट्रॉनिक्स में आपका स्वागत है
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        हमारे पास बेहतरीन क्वालिटी के डबल बेड, सोफा सेट, अलमारी, डाइनिंग टेबल, फ्रिज, वाशिंग मशीन, एसी और एलईडी टीवी होलसेल दामों पर उपलब्ध हैं। नीचे से प्रोडक्ट चुनें और सीधे व्हाट्सएप पर ऑर्डर बुक करें।
+                    </p>
+                    <div class="flex flex-wrap gap-3 mt-5">
+                        <a href="#shop_online" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-5 py-2.5 rounded-xl text-sm transition flex items-center gap-2 shadow">
+                            <i class="fa-solid fa-bag-shopping"></i> ऑनलाइन शॉपिंग करें
+                        </a>
+                        <button onclick="openInfoModal()" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-2.5 rounded-xl text-sm border border-white/20 transition flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info"></i> स्टोर की जानकारी
+                        </button>
+                    </div>
+                </div>
+                <div class="hidden md:flex flex-col gap-3 bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/10 min-w-[240px]">
+                    <div class="flex items-center gap-3 text-sm">
+                        <div class="w-9 h-9 rounded-lg bg-blue-500/30 flex items-center justify-center text-amber-300"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div>
+                            <p class="font-semibold">गारंटी और वारंटी</p>
+                            <p class="text-xs text-slate-300">सभी ब्रांडेड सामान पर</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 text-sm">
+                        <div class="w-9 h-9 rounded-lg bg-green-500/30 flex items-center justify-center text-green-300"><i class="fa-solid fa-tags"></i></div>
+                        <div>
+                            <p class="font-semibold">होलसेल कीमत</p>
+                            <p class="text-xs text-slate-300">सबसे सस्ता और सबसे अच्छा</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 text-sm">
+                        <div class="w-9 h-9 rounded-lg bg-purple-500/30 flex items-center justify-center text-purple-300"><i class="fa-solid fa-credit-card"></i></div>
+                        <div>
+                            <p class="font-semibold">आसान पेमेंट / EMI</p>
+                            <p class="text-xs text-slate-300">कैश, UPI और फाइनेंस उपलब्ध</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Filter Section -->
+        <section id="shop_online" class="mb-6">
+            <div class="flex flex-col sm:flex-row gap-3 mb-4">
+                <!-- Search Input -->
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input type="text" id="searchInput" oninput="renderProducts()" placeholder="प्रोडक्ट खोजें (जैसे: सोफा, बेड, फ्रिज, एसी, टीवी)..." class="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 shadow-sm">
+                </div>
+                <!-- Sort Dropdown -->
+                <select id="sortSelect" onchange="renderProducts()" class="px-4 py-3 bg-white border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600 shadow-sm">
+                    <option value="default">सॉर्ट करें: पॉपुलर</option>
+                    <option value="low">कीमत: कम से ज्यादा</option>
+                    <option value="high">कीमत: ज्यादा से कम</option>
+                </select>
+            </div>
+
+            <!-- Category Pills -->
+            <div id="categoryContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
+                <!-- Categories injected by JS -->
+            </div>
+        </section>
+
+        <!-- Products Grid -->
+        <section>
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-layer-group text-blue-700"></i>
+                    <span>हमारे प्रोडक्ट्स</span>
+                    <span id="productCountBadge" class="text-xs bg-slate-200 text-slate-700 font-semibold px-2.5 py-0.5 rounded-full">0</span>
+                </h3>
+            </div>
+
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- Product cards injected by JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+                <i class="fa-solid fa-box-open text-4xl text-slate-300 mb-3"></i>
+                <p class="text-slate-600 font-semibold">कोई प्रोडक्ट नहीं मिला</p>
+                <p class="text-slate-400 text-sm mt-1">कृपया कोई दूसरा नाम खोजें या 'सभी प्रोडक्ट' चुनें।</p>
+                <button onclick="resetFilters()" class="mt-4 bg-blue-50 text-blue-700 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-100">फ़िल्टर हटाएं</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Separate Bottom Compartment for Admin & Backup -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+        <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4 border border-slate-800">
+            <div class="flex items-center gap-3.5 text-center sm:text-left">
+                <div class="w-12 h-12 rounded-xl bg-amber-400/20 text-amber-400 flex items-center justify-center text-2xl shrink-0">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-base sm:text-lg">स्टोर एडमिन एवं बैकअप कंपार्टमेंट</h4>
+                    <p class="text-xs sm:text-sm text-slate-400">प्रोडक्ट्स मैनेज करने, स्टोर की जानकारी बदलने और Google Drive बैकअप के लिए</p>
+                </div>
+            </div>
+            <button onclick="openAdminModal()" class="w-full sm:w-auto bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-6 py-3 rounded-xl text-sm shadow transition active:scale-95 flex items-center justify-center gap-2 shrink-0">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                <span>एडमिन पैनल खोलें</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-8 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+            <div class="text-center sm:text-left">
+                <p id="footerStoreName" class="font-bold text-slate-800 text-base">Master Furniture &amp; Electronics</p>
+                <p id="footerStoreAddress" class="mt-0.5">पता: मुख्य बाजार, उत्तर प्रदेश | समय: सुबह 10:00 से रात 9:00 बजे तक</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="openInfoModal()" class="hover:text-blue-700 font-medium">स्टोर डिटेल्स</button>
+                <button onclick="openDirectWhatsApp()" class="text-green-600 hover:text-green-700 font-semibold flex items-center gap-1">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> व्हाट्सएप चैट
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Store Info Modal -->
+    <div id="infoModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4" onclick="closeInfoModal()">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl modal-enter" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-extrabold text-xl text-slate-900">स्टोर की जानकारी</h3>
+                <button onclick="closeInfoModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="infoModalContent" class="space-y-3 text-sm text-slate-700">
+                <!-- Populated dynamically -->
+            </div>
+            <div class="mt-6 flex gap-2">
+                <button onclick="openDirectWhatsApp()" class="flex-1 bg-green-600 text-white font-bold py-2.5 rounded-xl flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp"></i> व्हाट्सएप करें
+                </button>
+                <button onclick="closeInfoModal()" class="px-5 py-2.5 bg-slate-100 text-slate-700 font-semibold rounded-xl">बंद करें</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Message Box -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-sm font-medium px-5 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-green-400"></i>
+        <span id="toastText">सफलतापूर्वक सेव हुआ</span>
+    </div>
+
+    <!-- Admin Login & Panel Modal -->
+    <div id="adminModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4" onclick="closeAdminModal()">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-hidden shadow-2xl modal-enter flex flex-col" onclick="event.stopPropagation()">
+            <!-- Modal Header -->
+            <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between bg-slate-900 text-white">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-user-shield text-amber-400 text-xl"></i>
+                    <h3 class="font-bold text-lg">एडमिन पैनल (Master Furniture &amp; Electronics)</h3>
+                </div>
+                <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full hover:bg-white/20 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Login Form View -->
+            <div id="adminLoginView" class="p-6 sm:p-8 space-y-4">
+                <div class="text-center mb-4">
+                    <div class="w-14 h-14 bg-blue-50 text-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl border border-blue-100">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-lg">एडमिन लॉगिन करें</h4>
+                    <p class="text-xs text-slate-500 mt-1">यूजरनेम व पासवर्ड डालकर आगे बढ़ें</p>
+                </div>
+                <form onsubmit="event.preventDefault(); loginAdmin();" class="space-y-3 max-w-sm mx-auto">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">यूजरनेम (Username)</label>
+                        <input type="text" id="adminUsername" placeholder="master2222" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">पासवर्ड (Password)</label>
+                        <input type="password" id="adminPassword" placeholder="पासवर्ड डालें" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    </div>
+                    <p id="adminLoginError" class="text-xs text-red-600 font-semibold hidden text-center">गलत यूजरनेम या पासवर्ड! कृपया फिर से प्रयास करें।</p>
+                    <button type="submit" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 rounded-xl shadow transition active:scale-95">
+                        लॉगिन करें
+                    </button>
+                </form>
+            </div>
+
+            <!-- Admin Dashboard View (Hidden until logged in) -->
+            <div id="adminDashboardView" class="hidden flex-1 flex flex-col overflow-hidden">
+                <!-- Tabs Navigation -->
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar bg-slate-100 p-2 border-b border-slate-200">
+                    <button onclick="switchAdminTab('add')" id="tabBtn-add" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-blue-700 text-white">
+                        <i class="fa-solid fa-circle-plus mr-1"></i> नया प्रोडक्ट
+                    </button>
+                    <button onclick="switchAdminTab('manage')" id="tabBtn-manage" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition text-slate-600 hover:bg-slate-200">
+                        <i class="fa-solid fa-list mr-1"></i> प्रोडक्ट लिस्ट
+                    </button>
+                    <button onclick="switchAdminTab('store')" id="tabBtn-store" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition text-slate-600 hover:bg-slate-200">
+                        <i class="fa-solid fa-store mr-1"></i> स्टोर जानकारी
+                    </button>
+                    <button onclick="switchAdminTab('backup')" id="tabBtn-backup" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition text-slate-600 hover:bg-slate-200">
+                        <i class="fa-brands fa-google-drive mr-1"></i> ड्राइव बैकअप
+                    </button>
+                    <div class="flex-1"></div>
+                    <button onclick="logoutAdmin()" class="px-3 py-2 rounded-xl text-xs font-bold text-red-600 hover:bg-red-50 whitespace-nowrap">
+                        <i class="fa-solid fa-right-from-bracket mr-1"></i> लॉगआउट
+                    </button>
+                </div>
+
+                <!-- Tab Content Area -->
+                <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+
+                    <!-- Tab 1: Add New Product -->
+                    <div id="adminTab-add" class="admin-tab-panel space-y-4">
+                        <h4 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-circle-plus text-blue-700"></i> नया प्रोडक्ट जोड़ें
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                            <input type="text" id="newProdName" placeholder="प्रोडक्ट का नाम *" class="px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl">
+                            <select id="newProdCat" class="px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl">
+                                <option value="Furniture">फर्नीचर (Furniture)</option>
+                                <option value="Electronics">इलेक्ट्रॉनिक्स</option>
+                                <option value="Appliances">फ्रिज, एसी, वाशिंग मशीन</option>
+                                <option value="Marriage Package">शादी पैकेज (Combo)</option>
+                            </select>
+                            <input type="number" id="newProdPrice" placeholder="बेचने की कीमत (₹) *" class="px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl">
+                            <input type="number" id="newProdMrp" placeholder="MRP कीमत (₹)" class="px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl">
+                            <input type="text" id="newProdTag" placeholder="टैग (जैसे: नया, ऑफर)" class="px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl">
+                            <input type="text" id="newProdImg" placeholder="फोटो URL (वैकल्पिक)" class="px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl">
+                            <textarea id="newProdDesc" placeholder="प्रोडक्ट का विवरण..." rows="3" class="sm:col-span-2 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl"></textarea>
+                        </div>
+                        <button onclick="addProductFromAdmin()" class="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow">
+                            <i class="fa-solid fa-plus"></i> प्रोडक्ट लिस्ट में जोड़ें
+                        </button>
+                    </div>
+
+                    <!-- Tab 2: Manage Products -->
+                    <div id="adminTab-manage" class="admin-tab-panel hidden space-y-3">
+                        <h4 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-list text-blue-700"></i> मौजूदा प्रोडक्ट्स मैनेज करें
+                        </h4>
+                        <div id="adminProductsList" class="space-y-2.5">
+                            <!-- Admin product items injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Store Information -->
+                    <div id="adminTab-store" class="admin-tab-panel hidden space-y-4">
+                        <h4 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-store text-blue-700"></i> स्टोर की जानकारी अपडेट करें
+                        </h4>
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">दुकान का नाम</label>
+                                <input type="text" id="editStoreName" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">व्हाट्सएप नंबर (91 के साथ, जैसे: 919876543210)</label>
+                                <input type="text" id="editStorePhone" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">दुकान का पता व समय</label>
+                                <textarea id="editStoreAddress" rows="2" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">दुकान की Google Maps लोकेशन का लिंक (Current Location Link)</label>
+                                <input type="url" id="editStoreMapUrl" placeholder="https://maps.google.com/..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl">
+                            </div>
+                        </div>
+                        <button onclick="saveStoreInfoFromAdmin()" class="bg-blue-700 hover:bg-blue-800 text-white font-bold px-6 py-3 rounded-xl text-sm transition flex items-center gap-2 shadow">
+                            <i class="fa-solid fa-floppy-disk"></i> जानकारी सेव करें
+                        </button>
+                    </div>
+
+                    <!-- Tab 4: Google Drive Backup -->
+                    <div id="adminTab-backup" class="admin-tab-panel hidden space-y-4">
+                        <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-5 space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-white rounded-xl shadow-xs flex items-center justify-center text-blue-600 text-2xl border border-blue-100">
+                                    <i class="fa-brands fa-google-drive"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-base">Google Drive बैकअप बॉक्स</h4>
+                                    <p class="text-xs text-slate-600">पूरे ऐप का डेटा `.JSON` फाइल में सेव करें और अपनी ड्राइव में अपलोड करें</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button onclick="downloadBackup()" class="bg-blue-700 hover:bg-blue-800 text-white font-semibold py-3 px-4 rounded-xl text-sm flex items-center justify-center gap-2 transition">
+                                    <i class="fa-solid fa-download"></i> बैकअप डाउनलोड करें (.JSON)
+                                </button>
+                                <label class="cursor-pointer bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold py-3 px-4 rounded-xl text-sm flex items-center justify-center gap-2 transition">
+                                    <i class="fa-solid fa-upload text-green-600"></i> बैकअप रिस्टोर करें
+                                    <input type="file" id="restoreFileInput" accept=".json" onchange="restoreBackup(event)" class="hidden">
+                                </label>
+                            </div>
+                            <a href="https://drive.google.com/drive/my-drive" target="_blank" class="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-blue-700 border border-blue-200 px-4 py-2.5 rounded-xl text-sm font-bold shadow-xs transition">
+                                <i class="fa-solid fa-up-right-from-square"></i> अपनी Google Drive खोलें
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. स्टोर सेटिंग्स (यहाँ अपना असली व्हाट्सएप नंबर डालें)
+        // ============================================================
+        const STORE_CONFIG = {
+            name: "Master Furniture & Electronics",
+            whatsappNumber: "919876543210", // <-- यहाँ 91 के बाद अपना 10 अंकों का नंबर डालें
+            address: "मुख्य बाजार, उत्तर प्रदेश",
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Master+Furniture+and+Electronics"
+        };
+
+        // ============================================================
+        // 2. प्रोडक्ट कैटलॉग डेटा (अपनी ज़रूरत के अनुसार बदल सकते हैं)
+        // ============================================================
+        const CATEGORIES = [
+            { id: "All", name: "सभी प्रोडक्ट्स", icon: "fa-border-all" },
+            { id: "Furniture", name: "फर्नीचर (Furniture)", icon: "fa-couch" },
+            { id: "Electronics", name: "इलेक्ट्रॉनिक्स", icon: "fa-tv" },
+            { id: "Appliances", name: "फ्रिज, एसी, वाशिंग मशीन", icon: "fa-snowflake" },
+            { id: "Marriage Package", name: "शादी पैकेज (Combo)", icon: "fa-gift" }
+        ];
+
+        const PRODUCTS = [
+            {
+                id: 1,
+                name: "लग्ज़री 5 सीटर सोफा सेट (Teak Wood)",
+                category: "Furniture",
+                price: 18500,
+                mrp: 24000,
+                tag: "बेस्ट सेलर",
+                desc: "मजबूत सागवान लकड़ी फ्रेम और हाई-डेंसिटी कुशन के साथ। 5 साल की वारंटी।",
+                image: "https://placehold.co/500x400/e2e8f0/1e293b?text=5+Seater+Sofa+Set"
+            },
+            {
+                id: 2,
+                name: "बॉक्स वाला डबल बेड (King Size)",
+                category: "Furniture",
+                price: 14500,
+                mrp: 19500,
+                tag: "होलसेल रेट",
+                desc: "विशाल स्टोरेज बॉक्स, प्लाई और सनमाइका फिनिश के साथ आधुनिक डिज़ाइन।",
+                image: "https://placehold.co/500x400/f1f5f9/0f172a?text=King+Size+Double+Bed"
+            },
+            {
+                id: 3,
+                name: "स्टील अलमारी (Heavy Gauge 3-Door)",
+                category: "Furniture",
+                price: 11200,
+                mrp: 14500,
+                tag: "नया डिज़ाइन",
+                desc: "लॉकर और मिरर के साथ मजबूत पाउडर-कोटेड स्टील अलमारी।",
+                image: "https://placehold.co/500x400/e0f2fe/0369a1?text=3+Door+Steel+Almirah"
+            },
+            {
+                id: 4,
+                name: "43 इंच स्मार्ट LED TV (4K Ultra HD)",
+                category: "Electronics",
+                price: 16999,
+                mrp: 26990,
+                tag: "बड़ा डिस्काउंट",
+                desc: "YouTube, Netflix सपोर्टेड, डॉल्बी ऑडियो और 1 साल की वारंटी।",
+                image: "https://placehold.co/500x400/1e293b/f8fafc?text=43+Inch+Smart+LED+TV"
+            },
+            {
+                id: 5,
+                name: "डबल डोर रेफ्रिजरेटर (253L Inverter)",
+                category: "Appliances",
+                price: 21500,
+                mrp: 28900,
+                tag: "एनर्जी सेवर",
+                desc: "तेज कूलिंग, स्मार्ट इन्वर्टर कंप्रेसर और कम बिजली खपत।",
+                image: "https://placehold.co/500x400/dbeafe/1d4ed8?text=Double+Door+Fridge"
+            },
+            {
+                id: 6,
+                name: "1.5 Ton स्प्लिट एसी (5 Star Inverter)",
+                category: "Appliances",
+                price: 31999,
+                mrp: 45990,
+                tag: "गर्मी स्पेशल",
+                desc: "100% कॉपर कॉइल, 52°C तक सुपर कूलिंग और स्टेबलाइजर फ्री ऑपरेशन।",
+                image: "https://placehold.co/500x400/f0fdf4/15803d?text=1.5+Ton+Split+AC"
+            },
+            {
+                id: 7,
+                name: "सेमी-ऑटोमैटिक वाशिंग मशीन (7.5 KG)",
+                category: "Appliances",
+                price: 9800,
+                mrp: 13500,
+                tag: "लोकप्रिय",
+                desc: "पावरफुल मोटर, तेज़ ड्रायर और रस्ट-फ्री प्लास्टिक बॉडी।",
+                image: "https://placehold.co/500x400/f3e8ff/6b21a8?text=Washing+Machine+7.5kg"
+            },
+            {
+                id: 8,
+                name: "शादी फुल पैकेज (बेड + सोफा + अलमारी + फ्रिज)",
+                category: "Marriage Package",
+                price: 51000,
+                mrp: 72000,
+                tag: "स्पेशल ऑफर",
+                desc: "शादी के लिए कम्प्लीट होम सेटअप। गद्दा, तकिया और ड्रेसिंग टेबल भी शामिल।",
+                image: "https://placehold.co/500x400/fef3c7/b45309?text=Marriage+Combo+Package"
+            }
+        ];
+
+        // State
+        let activeCategory = "All";
+        let isAdminLoggedIn = false;
+
+        // Initialize App
+        document.addEventListener("DOMContentLoaded", () => {
+            loadStoreFromStorage();
+            loadProductsFromStorage();
+            updateStoreUI();
+            renderCategories();
+            renderProducts();
+        });
+
+        function loadStoreFromStorage() {
+            const savedStore = localStorage.getItem("mfe_store_config");
+            if (savedStore) {
+                try {
+                    const parsed = JSON.parse(savedStore);
+                    if (parsed.name) STORE_CONFIG.name = parsed.name;
+                    if (parsed.whatsappNumber) STORE_CONFIG.whatsappNumber = parsed.whatsappNumber;
+                    if (parsed.address) STORE_CONFIG.address = parsed.address;
+                    if (parsed.mapUrl) STORE_CONFIG.mapUrl = parsed.mapUrl;
+                } catch (e) {
+                    console.error("Error loading store config", e);
+                }
+            }
+        }
+
+        function saveStoreToStorage() {
+            localStorage.setItem("mfe_store_config", JSON.stringify(STORE_CONFIG));
+        }
+
+        function updateStoreUI() {
+            const footerName = document.getElementById("footerStoreName");
+            const footerAddr = document.getElementById("footerStoreAddress");
+            const infoContent = document.getElementById("infoModalContent");
+            if (footerName) footerName.textContent = STORE_CONFIG.name;
+            if (footerAddr) footerAddr.textContent = "पता: " + STORE_CONFIG.address;
+            if (infoContent) {
+                infoContent.innerHTML = `
+                    <p><strong class="text-slate-900">दुकान का नाम:</strong> ${STORE_CONFIG.name}</p>
+                    <p><strong class="text-slate-900">विशेषता:</strong> शादी के पैकेज, होम फर्नीचर, और सभी ब्रांडेड इलेक्ट्रॉनिक्स सामान होलसेल रेट पर।</p>
+                    <p><strong class="text-slate-900">पता व समय:</strong> ${STORE_CONFIG.address}</p>
+                    <p><strong class="text-slate-900">व्हाट्सएप नंबर:</strong> +${STORE_CONFIG.whatsappNumber}</p>
+                    <p><strong class="text-slate-900">पेमेंट सुविधा:</strong> कैश, UPI (PhonePe, GPay, Paytm), और आसान किश्तों (EMI) की सुविधा।</p>
+                `;
+            }
+        }
+
+        function renderCategories() {
+            const container = document.getElementById("categoryContainer");
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = activeCategory === cat.id;
+                return `
+                    <button onclick="setCategory('${cat.id}')" class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition border ${isActive ? 'bg-blue-700 text-white border-blue-700 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
+                        <i class="fa-solid ${cat.icon}"></i>
+                        <span>${cat.name}</span>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function loadProductsFromStorage() {
+            const saved = localStorage.getItem("mfe_products");
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        PRODUCTS.length = 0;
+                        PRODUCTS.push(...parsed);
+                    }
+                } catch (e) {
+                    console.error("Error loading saved products", e);
+                }
+            }
+        }
+
+        function saveProductsToStorage() {
+            localStorage.setItem("mfe_products", JSON.stringify(PRODUCTS));
+        }
+
+        function setCategory(catId) {
+            activeCategory = catId;
+            renderCategories();
+            renderProducts();
+        }
+
+        function resetFilters() {
+            activeCategory = "All";
+            document.getElementById("searchInput").value = "";
+            document.getElementById("sortSelect").value = "default";
+            renderCategories();
+            renderProducts();
+        }
+
+        // Render Product Cards
+        function renderProducts() {
+            const query = document.getElementById("searchInput").value.trim().toLowerCase();
+            const sort = document.getElementById("sortSelect").value;
+            const grid = document.getElementById("productsGrid");
+            const emptyState = document.getElementById("emptyState");
+
+            let filtered = PRODUCTS.filter(p => {
+                const matchCat = activeCategory === "All" || p.category === activeCategory;
+                const matchSearch = p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+                return matchCat && matchSearch;
+            });
+
+            if (sort === "low") filtered.sort((a, b) => a.price - b.price);
+            if (sort === "high") filtered.sort((a, b) => b.price - a.price);
+
+            document.getElementById("productCountBadge").textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+
+            grid.innerHTML = filtered.map(p => {
+                const discount = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+
+                return `
+                    <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+                        <div class="relative bg-slate-100 aspect-[5/4] overflow-hidden">
+                            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/500x400/e2e8f0/475569?text=Product'">
+                            <span class="absolute top-3 left-3 bg-blue-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shadow">
+                                ${p.tag}
+                            </span>
+                            <span class="absolute top-3 right-3 bg-green-600 text-white text-[11px] font-bold px-2 py-1 rounded-lg shadow">
+                                ${discount}% छूट
+                            </span>
+                        </div>
+
+                        <div class="p-4 flex flex-col flex-1">
+                            <span class="text-[11px] font-semibold text-blue-700 uppercase tracking-wider">${p.category}</span>
+                            <h4 class="font-bold text-slate-900 text-base mt-1 leading-snug">${p.name}</h4>
+                            <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 flex-1">${p.desc}</p>
+
+                            <div class="mt-4 pt-3 border-t border-slate-100 flex items-end justify-between gap-2">
+                                <div>
+                                    <span class="text-xs text-slate-400 line-through">₹${p.mrp.toLocaleString("en-IN")}</span>
+                                    <div class="text-xl font-extrabold text-slate-900">₹${p.price.toLocaleString("en-IN")}</div>
+                                </div>
+
+                                <button onclick="inquireProduct('${p.name.replace(/'/g, "\\'")}', ${p.price})" class="bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition active:scale-95 flex items-center gap-1.5">
+                                    <i class="fa-brands fa-whatsapp text-base"></i> पूछें
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function inquireProduct(name, price) {
+            const text = encodeURIComponent(`नमस्ते ${STORE_CONFIG.name}, मुझे इस प्रोडक्ट के बारे में जानकारी चाहिए:\nप्रोडक्ट: ${name}\nकीमत: ₹${price.toLocaleString("en-IN")}`);
+            window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${text}`, "_blank");
+        }
+
+        function openDirectWhatsApp() {
+            const text = encodeURIComponent(`नमस्ते ${STORE_CONFIG.name}, मुझे आपके प्रोडक्ट्स और रेट्स के बारे में जानकारी चाहिए।`);
+            window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${text}`, "_blank");
+        }
+
+        function openShopLocation() {
+            const url = STORE_CONFIG.mapUrl && STORE_CONFIG.mapUrl.trim()
+                ? STORE_CONFIG.mapUrl.trim()
+                : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(STORE_CONFIG.name + " " + STORE_CONFIG.address)}`;
+            window.open(url, "_blank");
+        }
+        function closeInfoModal() {
+            document.getElementById("infoModal").classList.add("hidden");
+        }
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastText").textContent = msg;
+            toast.classList.remove("opacity-0");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("opacity-0");
+            }, 2200);
+        }
+
+        // ============================================================
+        // 3. एडमिन पैनल एवं बैकअप (Google Drive) फंक्शन्स
+        // ============================================================
+        function openAdminModal() {
+            document.getElementById("adminModal").classList.remove("hidden");
+            document.getElementById("adminLoginError").classList.add("hidden");
+            if (isAdminLoggedIn) {
+                document.getElementById("adminLoginView").classList.add("hidden");
+                document.getElementById("adminDashboardView").classList.remove("hidden");
+                switchAdminTab("add");
+                renderAdminProducts();
+                loadStoreIntoAdminForm();
+            } else {
+                document.getElementById("adminLoginView").classList.remove("hidden");
+                document.getElementById("adminDashboardView").classList.add("hidden");
+            }
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll(".admin-tab-panel").forEach(el => el.classList.add("hidden"));
+            document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+                btn.classList.remove("bg-blue-700", "text-white");
+                btn.classList.add("text-slate-600", "hover:bg-slate-200");
+            });
+            const activePanel = document.getElementById("adminTab-" + tabName);
+            const activeBtn = document.getElementById("tabBtn-" + tabName);
+            if (activePanel) activePanel.classList.remove("hidden");
+            if (activeBtn) {
+                activeBtn.classList.add("bg-blue-700", "text-white");
+                activeBtn.classList.remove("text-slate-600", "hover:bg-slate-200");
+            }
+            if (tabName === "manage") renderAdminProducts();
+            if (tabName === "store") loadStoreIntoAdminForm();
+        }
+
+        function loadStoreIntoAdminForm() {
+            document.getElementById("editStoreName").value = STORE_CONFIG.name;
+            document.getElementById("editStorePhone").value = STORE_CONFIG.whatsappNumber;
+            document.getElementById("editStoreAddress").value = STORE_CONFIG.address;
+            document.getElementById("editStoreMapUrl").value = STORE_CONFIG.mapUrl || "";
+        }
+
+        function saveStoreInfoFromAdmin() {
+            const name = document.getElementById("editStoreName").value.trim();
+            const phone = document.getElementById("editStorePhone").value.trim();
+            const address = document.getElementById("editStoreAddress").value.trim();
+            const mapUrl = document.getElementById("editStoreMapUrl").value.trim();
+            if (!name || !phone) {
+                showToast("कृपया दुकान का नाम और नंबर भरें");
+                return;
+            }
+            STORE_CONFIG.name = name;
+            STORE_CONFIG.whatsappNumber = phone;
+            STORE_CONFIG.address = address;
+            STORE_CONFIG.mapUrl = mapUrl;
+            saveStoreToStorage();
+            updateStoreUI();
+            showToast("स्टोर की जानकारी अपडेट हो गई!");
+        }
+
+        function closeAdminModal() {
+            document.getElementById("adminModal").classList.add("hidden");
+        }
+
+        function loginAdmin() {
+            const user = document.getElementById("adminUsername").value.trim();
+            const pass = document.getElementById("adminPassword").value.trim();
+
+            if (user === "master2222" && pass === "master@2222") {
+                isAdminLoggedIn = true;
+                document.getElementById("adminLoginView").classList.add("hidden");
+                document.getElementById("adminDashboardView").classList.remove("hidden");
+                document.getElementById("adminLoginError").classList.add("hidden");
+                switchAdminTab("add");
+                renderAdminProducts();
+                loadStoreIntoAdminForm();
+                showToast("एडमिन पैनल में लॉगिन सफल!");
+            } else {
+                document.getElementById("adminLoginError").classList.remove("hidden");
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            document.getElementById("adminUsername").value = "";
+            document.getElementById("adminPassword").value = "";
+            document.getElementById("adminDashboardView").classList.add("hidden");
+            document.getElementById("adminLoginView").classList.remove("hidden");
+            showToast("लॉगआउट हो गया");
+        }
+
+        function renderAdminProducts() {
+            const list = document.getElementById("adminProductsList");
+            list.innerHTML = PRODUCTS.map(p => `
+                <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 p-2.5 rounded-xl text-xs sm:text-sm">
+                    <div class="min-w-0 flex-1">
+                        <p class="font-bold text-slate-800 truncate">${p.name}</p>
+                        <p class="text-slate-500 text-xs">${p.category} | ₹${p.price.toLocaleString("en-IN")}</p>
+                    </div>
+                    <button onclick="deleteProduct(${p.id})" class="bg-red-50 hover:bg-red-100 text-red-600 px-3 py-1.5 rounded-lg font-bold text-xs transition">
+                        <i class="fa-solid fa-trash"></i> हटाएं
+                    </button>
+                </div>
+            `).join("");
+        }
+
+        function addProductFromAdmin() {
+            const name = document.getElementById("newProdName").value.trim();
+            const category = document.getElementById("newProdCat").value;
+            const price = parseInt(document.getElementById("newProdPrice").value, 10);
+            const mrp = parseInt(document.getElementById("newProdMrp").value, 10) || Math.round(price * 1.25);
+            const tag = document.getElementById("newProdTag").value.trim() || "नया";
+            const img = document.getElementById("newProdImg").value.trim() || `https://placehold.co/500x400/e2e8f0/1e293b?text=${encodeURIComponent(name.substring(0, 15))}`;
+            const desc = document.getElementById("newProdDesc").value.trim() || "बेस्ट क्वालिटी प्रोडक्ट।";
+
+            if (!name || isNaN(price)) {
+                showToast("कृपया प्रोडक्ट का नाम और कीमत सही से भरें");
+                return;
+            }
+
+            const newId = PRODUCTS.length > 0 ? Math.max(...PRODUCTS.map(p => p.id)) + 1 : 1;
+            PRODUCTS.unshift({ id: newId, name, category, price, mrp, tag, desc, image: img });
+            saveProductsToStorage();
+
+            // Clear inputs
+            document.getElementById("newProdName").value = "";
+            document.getElementById("newProdPrice").value = "";
+            document.getElementById("newProdMrp").value = "";
+            document.getElementById("newProdTag").value = "";
+            document.getElementById("newProdImg").value = "";
+            document.getElementById("newProdDesc").value = "";
+
+            renderAdminProducts();
+            renderProducts();
+            showToast("नया प्रोडक्ट जोड़ दिया गया!");
+        }
+
+        function deleteProduct(id) {
+            const idx = PRODUCTS.findIndex(p => p.id === id);
+            if (idx !== -1) {
+                PRODUCTS.splice(idx, 1);
+                saveProductsToStorage();
+                renderAdminProducts();
+                renderProducts();
+                showToast("प्रोडक्ट हटा दिया गया");
+            }
+        }
+
+        // Google Drive Backup Download (.json)
+        function downloadBackup() {
+            const backupData = {
+                store: STORE_CONFIG,
+                timestamp: new Date().toISOString(),
+                products: PRODUCTS
+            };
+            const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `MasterFurniture_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("बैकअप फाइल डाउनलोड हो गई! इसे Google Drive में सेव करें।");
+        }
+
+        // Restore Backup from .json file
+        function restoreBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data && Array.isArray(data.products)) {
+                        PRODUCTS.length = 0;
+                        PRODUCTS.push(...data.products);
+                        saveProductsToStorage();
+                        renderAdminProducts();
+                        renderProducts();
+                        showToast("बैकअप सफलतापूर्वक रिस्टोर हो गया!");
+                    } else {
+                        showToast("गलत बैकअप फाइल फॉर्मेट!");
+                    }
+                } catch (err) {
+                    showToast("फाइल पढ़ने में त्रुटि हुई!");
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = "";
+        }
+    </script>
+</body>
+</html>
